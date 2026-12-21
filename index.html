@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prediksi Sales</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.13.0/build/stlite.css">
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module">
+    import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@1.13.0/build/stlite.js";
+    mount({
+      requirements: ["scikit-learn", "joblib"],
+      entrypoint: "app.py",
+      streamlitConfig: {
+        "theme.base": "light",
+        "theme.primaryColor": "#2563eb",
+        "theme.backgroundColor": "#f8fafc",
+        "theme.secondaryBackgroundColor": "#ffffff",
+        "theme.textColor": "#0f172a",
+      },
+      files: {
+        "app.py": { url: "./app.py" },
+        "semua_model.joblib": { url: "./semua_model.joblib" },
+      },
+    }, document.getElementById("root"));
+  </script>
+</body>
+</html>
